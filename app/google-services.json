@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "675512746713",
+    "project_id": "cinemaapp-d5232",
+    "storage_bucket": "cinemaapp-d5232.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:675512746713:android:208f18a80439f5744eb4c8",
+        "android_client_info": {
+          "package_name": "com.example.android109_jetpackcompose"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAxoYIMzadPvmGMh-_Ls4KLkTNeD5DxBoE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

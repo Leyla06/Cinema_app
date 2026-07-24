@@ -1,47 +1,61 @@
 package com.example.android109_jetpackcompose
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import com.example.android109_jetpackcompose.bottomnavbar.BottomNavigation
+import com.example.android109_jetpackcompose.bottomnavbar.NavGraph
 import com.example.android109_jetpackcompose.ui.theme.Android109_JetpackComposeTheme
+import com.google.firebase.auth.FirebaseAuth
 
 class MainActivity : ComponentActivity() {
+    private var navController: NavHostController? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
             Android109_JetpackComposeTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
+                val startDestination =
+                    if (FirebaseAuth.getInstance().currentUser != null)
+                        "home"
+                    else
+                        "welcome"
+                val currentNavController = rememberNavController()
+                navController = currentNavController
+                NavGraph(
+                    navHostController = currentNavController,
+                    startDestination = startDestination
+                )
+                val navBackStackEntry by currentNavController.currentBackStackEntryAsState()
+                val currentRoute = navBackStackEntry?.destination?.route
+                val screensWithNavbar = listOf("home", "explore", "saved", "profile")
+                val showNavbar = currentRoute in screensWithNavbar
+                
+                Scaffold(
+                    modifier = Modifier.fillMaxSize(),
+                    bottomBar = {
+                        if (showNavbar) {
+                            BottomNavigation(navController = currentNavController)
+                        }
+                    }
+                ) { innerPadding ->
+                    Box(modifier = Modifier.padding(innerPadding)) {
+                        NavGraph(navHostController = currentNavController, startDestination = startDestination)
+                    }
                 }
             }
         }
-    }
-}
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    Android109_JetpackComposeTheme {
-        Greeting("Android")
     }
 }
