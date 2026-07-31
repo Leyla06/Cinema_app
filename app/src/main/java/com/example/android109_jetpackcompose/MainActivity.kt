@@ -1,6 +1,5 @@
 package com.example.android109_jetpackcompose
 
-import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -14,9 +13,9 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import com.example.android109_jetpackcompose.bottomnavbar.BottomNavigation
-import com.example.android109_jetpackcompose.bottomnavbar.NavGraph
-import com.example.android109_jetpackcompose.ui.theme.Android109_JetpackComposeTheme
+import com.example.android109_jetpackcompose.presentation.navigation.BottomNavigation
+import com.example.android109_jetpackcompose.presentation.navigation.NavGraph
+import com.example.android109_jetpackcompose.presentation.ui.theme.Android109_JetpackComposeTheme
 import com.google.firebase.auth.FirebaseAuth
 
 class MainActivity : ComponentActivity() {
